@@ -81,14 +81,7 @@ spec:
           resources: {{- toYaml ($svc.resources | default $.Values.resources) | nindent 12 }}
           volumeMounts:
             - { name: tmp, mountPath: /tmp }
-            {{- if eq $name "frontend" }}
-            - { name: nginx-conf, mountPath: /etc/nginx/conf.d }
-            {{- end }}
       volumes:
         - name: tmp
           emptyDir: {}
-        {{- if eq $name "frontend" }}
-        - name: nginx-conf
-          emptyDir: {}
-        {{- end }}
 {{- end }}

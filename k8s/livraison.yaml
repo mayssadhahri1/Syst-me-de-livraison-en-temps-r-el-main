@@ -1053,11 +1053,8 @@ spec:
               memory: 96Mi
           volumeMounts:
             - { name: tmp, mountPath: /tmp }
-            - { name: nginx-conf, mountPath: /etc/nginx/conf.d }
       volumes:
         - name: tmp
-          emptyDir: {}
-        - name: nginx-conf
           emptyDir: {}
 
 ---
