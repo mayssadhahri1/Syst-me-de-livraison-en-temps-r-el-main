@@ -20,12 +20,14 @@ if use_cluster && kubectl get ns >/dev/null 2>&1; then
   for _ in $(seq 30); do [ -z "$(kubectl get pv -o name)" ] && break; sleep 5; done
 fi
 
+say "Clés d'accès de Jenkins"
+# Créées à la main dans la console : inconnues de Terraform, et AWS refuse de supprimer un utilisateur qui en possède
+user=$(tf_out jenkins_iam_user)
+for key in $(aws iam list-access-keys --user-name "$user" --query 'AccessKeyMetadata[].AccessKeyId' --output text | tr -d '\r'); do
+  aws iam delete-access-key --user-name "$user" --access-key-id "$key"
+done
+
 say "Terraform destroy"
 terraform -chdir=terraform destroy -auto-approve
 
-say "Vérification : ces listes doivent être vides"
-aws eks list-clusters --region "$region" --query clusters --output text
-aws elbv2 describe-load-balancers --region "$region" --query 'LoadBalancers[].LoadBalancerName' --output text
-aws ec2 describe-instances --region "$region" --filters Name=instance-state-name,Values=running --query 'Reservations[].Instances[].InstanceId' --output text
-aws ec2 describe-volumes --region "$region" --filters Name=status,Values=available --query 'Volumes[].VolumeId' --output text
-aws ec2 describe-nat-gateways --region "$region" --filter Name=state,Values=available --query 'NatGateways[].NatGatewayId' --output text
+./scripts/verify-destroy.sh "$region"

@@ -204,7 +204,7 @@ Suppression complète :
 ./scripts/destroy.sh      # taper "supprimer"
 ```
 
-Le script supprime d'abord ce que Kubernetes a créé (Load Balancer, disques EBS), puis lance `terraform destroy`, et affiche les ressources restantes : les listes doivent être vides. Si la clé d'accès de Jenkins a été créée, elle est supprimée avec l'utilisateur IAM. Vérifier le lendemain dans Billing > Cost Explorer.
+Le script supprime d'abord ce que Kubernetes a créé (Load Balancer, disques EBS), puis lance `terraform destroy`, et contrôle ce qui reste avec `./scripts/verify-destroy.sh` : chaque ligne doit indiquer « aucun ». Les clés d'accès de Jenkins sont supprimées avec l'utilisateur IAM. Vérifier le lendemain dans Billing > Cost Explorer.
 
 Pour redéployer : reprendre à l'étape 5.1. Les images ECR ayant été supprimées, relancer aussi Jenkins.
 
@@ -289,7 +289,11 @@ Les 2 noeuds ont suffi : le Cluster Autoscaler n'a pas eu besoin d'en ajouter. R
 
 **Secrets Manager.** Secret synchronisé par External Secrets : [15-secrets.txt](docs/captures/15-secrets.txt).
 
-**Terraform.** 86 ressources créées par `01-infra.sh`, supprimées par `destroy.sh`.
+**Terraform.** 86 ressources créées par `01-infra.sh`.
+
+### Suppression
+
+Le cluster et toutes les ressources du projet ont été supprimés après la démonstration, pour arrêter les coûts. Contrôle final : [16-suppression.txt](docs/captures/16-suppression.txt).
 
 ### Rejouer la démonstration
 

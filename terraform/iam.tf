@@ -85,8 +85,7 @@ data "aws_iam_policy_document" "ecr_push" {
 
 # La clé d'accès se crée dans la console AWS : elle n'apparaît ainsi ni dans Git ni dans l'état Terraform.
 resource "aws_iam_user" "jenkins" {
-  name          = "${var.project}-jenkins-ci"
-  force_destroy = true
+  name = "${var.project}-jenkins-ci"
 }
 
 resource "aws_iam_user_policy" "jenkins" {

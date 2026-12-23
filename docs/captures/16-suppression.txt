@@ -1,0 +1,13 @@
+$ ./scripts/verify-destroy.sh      (23 décembre 2026)
+==> Ressources restantes (eu-north-1)
+Clusters EKS               aucun
+Load Balancers             aucun
+Instances EC2              aucun
+Volumes EBS                aucun
+NAT Gateways               aucun
+Adresses IP publiques      aucun
+Dépôts ECR               aucun
+Secrets                    aucun
+Utilisateur Jenkins        aucun
+
+==> Tout est supprimé
