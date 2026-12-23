@@ -63,11 +63,15 @@ winget install Docker.DockerDesktop Git.Git Amazon.AWSCLI Hashicorp.Terraform Ku
 
 Rouvrir ensuite un terminal **Git Bash** : toutes les commandes suivantes s'y lancent, à la racine du dépôt.
 
-Compte AWS :
+Compte AWS (nouvelle console avec projets, région fixe `eu-north-1`) :
 
-1. Créer un utilisateur IAM d'administration (ne pas utiliser le compte root) et activer le MFA.
-2. Lancer `aws configure` avec sa clé d'accès, région `eu-west-1`.
-3. Vérifier avec `aws sts get-caller-identity`.
+```bash
+aws login --region eu-north-1     # ouvre le navigateur ; choisir le projet
+aws configure set region eu-north-1
+aws sts get-caller-identity
+```
+
+Les identifiants obtenus sont temporaires (12 h) et renouvelés automatiquement : aucune clé d'administration n'est stockée. Pour un compte AWS classique, utiliser `aws login` avec un utilisateur IAM d'administration protégé par MFA, jamais le compte root. Pour une autre région, changer `region` dans `terraform/variables.tf`.
 
 ## 4. Exécution locale
 

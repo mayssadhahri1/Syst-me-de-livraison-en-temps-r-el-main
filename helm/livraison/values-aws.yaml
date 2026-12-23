@@ -1,7 +1,7 @@
 # Valeurs pour Amazon EKS.
 # "registry" est rempli par scripts/01-infra.sh, "tag" par Jenkins à chaque build.
 image:
-  registry: 000000000000.dkr.ecr.eu-west-1.amazonaws.com/livraison
+  registry: 000000000000.dkr.ecr.eu-north-1.amazonaws.com/livraison
   tag: "initial"
 
 autoscaling:
@@ -9,7 +9,7 @@ autoscaling:
 
 externalSecret:
   enabled: true
-  region: eu-west-1
+  region: eu-north-1
 
 storageClass: gp3
 

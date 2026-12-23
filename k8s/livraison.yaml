@@ -841,7 +841,7 @@ spec:
             matchLabels: { app.kubernetes.io/name: api-gateway }
       containers:
         - name: api-gateway
-          image: "000000000000.dkr.ecr.eu-west-1.amazonaws.com/livraison/api-gateway:initial"
+          image: "000000000000.dkr.ecr.eu-north-1.amazonaws.com/livraison/api-gateway:initial"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -928,7 +928,7 @@ spec:
             matchLabels: { app.kubernetes.io/name: delivery-service }
       containers:
         - name: delivery-service
-          image: "000000000000.dkr.ecr.eu-west-1.amazonaws.com/livraison/delivery-service:initial"
+          image: "000000000000.dkr.ecr.eu-north-1.amazonaws.com/livraison/delivery-service:initial"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -1018,7 +1018,7 @@ spec:
             matchLabels: { app.kubernetes.io/name: frontend }
       containers:
         - name: frontend
-          image: "000000000000.dkr.ecr.eu-west-1.amazonaws.com/livraison/frontend:initial"
+          image: "000000000000.dkr.ecr.eu-north-1.amazonaws.com/livraison/frontend:initial"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -1100,7 +1100,7 @@ spec:
             matchLabels: { app.kubernetes.io/name: notification-service }
       containers:
         - name: notification-service
-          image: "000000000000.dkr.ecr.eu-west-1.amazonaws.com/livraison/notification-service:initial"
+          image: "000000000000.dkr.ecr.eu-north-1.amazonaws.com/livraison/notification-service:initial"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -1188,7 +1188,7 @@ spec:
             matchLabels: { app.kubernetes.io/name: order-service }
       containers:
         - name: order-service
-          image: "000000000000.dkr.ecr.eu-west-1.amazonaws.com/livraison/order-service:initial"
+          image: "000000000000.dkr.ecr.eu-north-1.amazonaws.com/livraison/order-service:initial"
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
@@ -1600,7 +1600,7 @@ metadata:
     app.kubernetes.io/managed-by: kubectl
 spec:
   provider:
-    aws: { service: SecretsManager, region: eu-west-1 }
+    aws: { service: SecretsManager, region: eu-north-1 }
 
 ---
 # Source: livraison/templates/monitoring.yaml

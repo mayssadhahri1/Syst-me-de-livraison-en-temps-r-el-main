@@ -13,6 +13,7 @@ say "AWS Load Balancer Controller"
 install aws-load-balancer-controller aws-load-balancer-controller --repo https://aws.github.io/eks-charts \
   --version 3.8.0 -n kube-system \
   --set clusterName="$cluster" --set region="$region" --set vpcId="$(tf_out vpc_id)" \
+  --set enableShield=false `# non disponible sur le Free Plan` \
   --set replicaCount=1 --set serviceAccount.name=aws-load-balancer-controller
 
 say "Cluster Autoscaler"

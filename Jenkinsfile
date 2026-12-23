@@ -9,7 +9,7 @@ pipeline {
     agent any
 
     parameters {
-        string(name: 'AWS_REGION', defaultValue: 'eu-west-1', description: 'Région AWS du registre ECR')
+        string(name: 'AWS_REGION', defaultValue: 'eu-north-1', description: 'Région AWS du registre ECR')
         booleanParam(name: 'DEPLOY', defaultValue: true, description: 'Mettre à jour le tag dans Git (ArgoCD déploie ensuite)')
     }
 
