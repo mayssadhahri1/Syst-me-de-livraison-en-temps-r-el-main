@@ -36,8 +36,10 @@ pipeline {
                     // Le commit "deploy: images ..." est fait par ce pipeline : ne pas reconstruire en boucle.
                     def message = sh(script: 'git log -1 --pretty=%s', returnStdout: true).trim()
                     if (message.startsWith('deploy: images') && currentBuild.getBuildCauses('hudson.triggers.SCMTrigger$SCMTriggerCause')) {
+                        env.SKIP = 'true'
                         currentBuild.result = 'NOT_BUILT'
-                        error('Commit de déploiement automatique : rien à construire')
+                        currentBuild.displayName = "#${env.BUILD_NUMBER} (déploiement, rien à construire)"
+                        return
                     }
                     // Tag unique : numéro de build + hash du commit
                     env.IMAGE_TAG = "${env.BUILD_NUMBER}-${sh(script: 'git rev-parse --short=8 HEAD', returnStdout: true).trim()}"
@@ -47,6 +49,7 @@ pipeline {
         }
 
         stage('Tests unitaires') {
+            when { expression { env.SKIP != 'true' } }
             steps {
                 // Le code est copié dans l'image de test : aucun montage de volume nécessaire.
                 sh '''
@@ -57,6 +60,7 @@ pipeline {
         }
 
         stage('Build des images') {
+            when { expression { env.SKIP != 'true' } }
             steps {
                 script {
                     SERVICES.each { svc ->
@@ -67,6 +71,7 @@ pipeline {
         }
 
         stage('Scan Trivy') {
+            when { expression { env.SKIP != 'true' } }
             steps {
                 script {
                     SERVICES.each { svc ->
@@ -85,6 +90,7 @@ pipeline {
         }
 
         stage('Push Amazon ECR') {
+            when { expression { env.SKIP != 'true' } }
             steps {
                 withCredentials([usernamePassword(credentialsId: 'aws-ecr', usernameVariable: 'AWS_ACCESS_KEY_ID', passwordVariable: 'AWS_SECRET_ACCESS_KEY')]) {
                     script {
@@ -103,7 +109,7 @@ pipeline {
         }
 
         stage('Mise à jour GitOps') {
-            when { expression { params.DEPLOY } }
+            when { expression { params.DEPLOY && env.SKIP != 'true' } }
             steps {
                 withCredentials([usernamePassword(credentialsId: 'github-token', usernameVariable: 'GIT_USER', passwordVariable: 'GIT_TOKEN')]) {
                     // Jenkins ne touche jamais au cluster : il modifie Git, ArgoCD synchronise.
@@ -123,6 +129,7 @@ pipeline {
     post {
         always {
             sh '''
+                [ "$SKIP" = "true" ] && exit 0
                 docker logout "$REGISTRY" >/dev/null 2>&1 || true
                 docker images --format '{{.Repository}}:{{.Tag}}' | grep ":$IMAGE_TAG$" | xargs -r docker rmi -f >/dev/null || true
             '''
