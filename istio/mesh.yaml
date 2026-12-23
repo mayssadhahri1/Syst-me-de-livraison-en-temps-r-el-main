@@ -1,0 +1,41 @@
+# mTLS automatique entre sidecars. PERMISSIVE : l'ALB et Prometheus, hors du mesh, restent acceptés.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata: { name: default, namespace: livraison }
+spec:
+  mtls: { mode: PERMISSIVE }
+---
+# Écarte pendant 30 s un pod de la gateway qui renvoie 5 erreurs de suite
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: { name: api-gateway, namespace: livraison }
+spec:
+  host: api-gateway
+  trafficPolicy:
+    outlierDetection: { consecutive5xxErrors: 5, interval: 10s, baseEjectionTime: 30s, maxEjectionPercent: 50 }
+---
+# Métriques des sidecars Envoy, lues par Kiali à travers Prometheus
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata: { name: envoy-stats, namespace: livraison }
+spec:
+  selector: { matchExpressions: [{ key: security.istio.io/tlsMode, operator: Exists }] }
+  podMetricsEndpoints:
+    - path: /stats/prometheus
+      interval: 15s
+      relabelings:
+        - { action: keep, sourceLabels: [__meta_kubernetes_pod_container_name], regex: istio-proxy }
+        - action: replace
+          sourceLabels: [__meta_kubernetes_pod_ip]
+          regex: (.+)
+          targetLabel: __address__
+          replacement: $1:15090
+        - { action: replace, sourceLabels: [__meta_kubernetes_namespace], targetLabel: namespace }
+        - { action: replace, sourceLabels: [__meta_kubernetes_pod_name], targetLabel: pod }
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata: { name: istiod, namespace: istio-system }
+spec:
+  selector: { matchLabels: { istio: pilot } }
+  endpoints: [{ port: http-monitoring, interval: 15s }]

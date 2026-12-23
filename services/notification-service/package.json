@@ -1,0 +1,10 @@
+{
+  "name": "notification-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Notifications client (gRPC, PostgreSQL, Kafka)",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "type": "commonjs",
+  "dependencies": { "@livraison/common": "1.0.0" }
+}

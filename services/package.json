@@ -1,0 +1,8 @@
+{
+  "name": "livraison-services",
+  "private": true,
+  "description": "Monorepo npm (workspaces) des microservices de livraison en temps réel",
+  "workspaces": ["common", "api-gateway", "order-service", "delivery-service", "notification-service"],
+  "scripts": { "test": "node --test --test-force-exit" },
+  "engines": { "node": ">=22" }
+}

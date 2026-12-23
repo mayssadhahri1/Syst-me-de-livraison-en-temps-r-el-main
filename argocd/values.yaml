@@ -1,0 +1,4 @@
+# Installation légère d'ArgoCD (démonstration, un seul noeud logique)
+dex: { enabled: false }
+notifications: { enabled: false }
+applicationSet: { replicas: 1 }

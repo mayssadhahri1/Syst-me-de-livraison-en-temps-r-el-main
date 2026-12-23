@@ -1,0 +1,20 @@
+# kube-prometheus-stack : Prometheus + Grafana + Alertmanager + métriques du cluster
+prometheus:
+  prometheusSpec:
+    retention: 2d
+    resources: { requests: { cpu: 100m, memory: 512Mi }, limits: { memory: 1536Mi } }
+    # Prend en compte les ServiceMonitor / PodMonitor / règles de tous les namespaces
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+grafana:
+  admin: # mot de passe lu dans AWS Secrets Manager (voir grafana-secret.yaml)
+    existingSecret: grafana-admin
+    userKey: username
+    passwordKey: password
+  sidecar:
+    dashboards: { enabled: true, searchNamespace: ALL }
+# Plan de contrôle géré par AWS : composants non accessibles sur EKS
+kubeControllerManager: { enabled: false }
+kubeScheduler: { enabled: false }
+kubeEtcd: { enabled: false }

@@ -1,0 +1,58 @@
+syntax = "proto3";
+package livraison;
+
+// Contrats gRPC entre l'API Gateway et les microservices.
+
+service OrderService {
+  rpc CreateOrder (CreateOrderRequest) returns (Order);
+  rpc GetOrder (OrderId) returns (Order);
+  rpc ListOrders (ListRequest) returns (OrderList);
+}
+
+service DeliveryService {
+  rpc GetDelivery (OrderId) returns (Delivery);
+}
+
+service NotificationService {
+  rpc ListNotifications (NotificationQuery) returns (NotificationList);
+}
+
+message OrderId { int32 id = 1; }
+message ListRequest { int32 limit = 1; }
+
+message CreateOrderRequest {
+  string product = 1;
+  int32 quantity = 2;
+  string address = 3;
+}
+
+message Order {
+  int32 id = 1;
+  string product = 2;
+  int32 quantity = 3;
+  string address = 4;
+  string status = 5;
+  string created_at = 6;
+}
+message OrderList { repeated Order orders = 1; }
+
+message Delivery {
+  int32 order_id = 1;
+  string courier = 2;
+  string status = 3;
+  int32 progress = 4;
+  double lat = 5;
+  double lng = 6;
+  string updated_at = 7;
+}
+
+// order_id = 0 : toutes les commandes
+message NotificationQuery { int32 order_id = 1; int32 limit = 2; }
+message Notification {
+  int32 id = 1;
+  int32 order_id = 2;
+  string status = 3;
+  string message = 4;
+  string created_at = 5;
+}
+message NotificationList { repeated Notification notifications = 1; }

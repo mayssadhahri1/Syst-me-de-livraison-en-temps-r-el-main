@@ -1,0 +1,9 @@
+global:
+  scrape_interval: 10s
+scrape_configs:
+  - job_name: livraison
+    static_configs:
+      - { targets: ["api-gateway:3000"], labels: { service: api-gateway } }
+      - { targets: ["order-service:8080"], labels: { service: order-service } }
+      - { targets: ["delivery-service:8080"], labels: { service: delivery-service } }
+      - { targets: ["notification-service:8080"], labels: { service: notification-service } }

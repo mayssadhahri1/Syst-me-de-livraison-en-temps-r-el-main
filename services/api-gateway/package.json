@@ -1,0 +1,10 @@
+{
+  "name": "api-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Point d'entrée REST + GraphQL + temps réel (SSE)",
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "type": "commonjs",
+  "dependencies": { "@livraison/common": "1.0.0", "express": "^5.2.1", "graphql": "^16.14.0" }
+}

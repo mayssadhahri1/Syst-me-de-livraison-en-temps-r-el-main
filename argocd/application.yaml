@@ -1,0 +1,22 @@
+# ArgoCD surveille le dépôt Git et applique le chart Helm : Git est la seule source de vérité.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: livraison
+  namespace: argocd
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/mayssadhahri1/Syst-me-de-livraison-en-temps-r-el-main.git
+    targetRevision: main
+    path: helm/livraison
+    helm:
+      valueFiles: [values.yaml, values-aws.yaml]
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: livraison
+  syncPolicy:
+    automated: { prune: true, selfHeal: true }
+    syncOptions: [CreateNamespace=true, ServerSideApply=true]
+    retry: { limit: 5, backoff: { duration: 10s, factor: 2, maxDuration: 3m } }

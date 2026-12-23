@@ -1,0 +1,94 @@
+{{- range $name, $svc := .Values.services }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels: {{- include "livraison.labels" (dict "name" $name "root" $) | nindent 4 }}
+spec:
+  {{- if not $.Values.autoscaling.enabled }}
+  replicas: {{ $svc.replicas }}
+  {{- end }}
+  strategy:
+    rollingUpdate: { maxUnavailable: 0, maxSurge: 1 }
+  selector:
+    matchLabels: { app.kubernetes.io/name: {{ $name }} }
+  template:
+    metadata:
+      labels:
+        {{- include "livraison.labels" (dict "name" $name "root" $) | nindent 8 }}
+        app: {{ $name }}
+        version: v1
+      annotations:
+        # Redémarre les pods quand la configuration change
+        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") $ | sha256sum }}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: {{ $svc.runAsUser | default 1000 }}
+        fsGroup: {{ $svc.runAsUser | default 1000 }}
+        seccompProfile: { type: RuntimeDefault }
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels: { app.kubernetes.io/name: {{ $name }} }
+      containers:
+        - name: {{ $name }}
+          image: "{{ $.Values.image.registry }}/{{ $name }}:{{ $.Values.image.tag }}"
+          imagePullPolicy: {{ $.Values.image.pullPolicy }}
+          securityContext: {{- include "livraison.containerSecurity" $ | nindent 12 }}
+          ports:
+            - { name: http, containerPort: {{ $svc.port }} }
+            {{- if $svc.grpcPort }}
+            - { name: grpc, containerPort: {{ $svc.grpcPort }} }
+            {{- end }}
+          {{- if or $svc.kafka $svc.database }}
+          envFrom:
+            - configMapRef: { name: livraison-config }
+          {{- end }}
+          env:
+            - { name: SERVICE_NAME, value: {{ $name }} }
+            {{- range $key, $value := $svc.env }}
+            - { name: {{ $key }}, value: {{ $value | quote }} }
+            {{- end }}
+            {{- if $svc.database }}
+            - name: DB_USER
+              valueFrom: { secretKeyRef: { name: {{ $.Values.database.secretName }}, key: username } }
+            - name: DB_PASSWORD
+              valueFrom: { secretKeyRef: { name: {{ $.Values.database.secretName }}, key: password } }
+            {{- end }}
+          # startup : laisse le temps d'attendre PostgreSQL ; liveness : redémarre ; readiness : trafic
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 3
+            failureThreshold: 20
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 10
+            timeoutSeconds: 3
+          readinessProbe:
+            httpGet: { path: {{ $svc.readyPath | default "/health/ready" }}, port: http }
+            periodSeconds: 5
+            timeoutSeconds: 4
+          lifecycle:
+            # Laisse le Load Balancer retirer le pod avant l'arrêt
+            preStop: { sleep: { seconds: 5 } }
+          resources: {{- toYaml ($svc.resources | default $.Values.resources) | nindent 12 }}
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            {{- if eq $name "frontend" }}
+            - { name: nginx-conf, mountPath: /etc/nginx/conf.d }
+            {{- end }}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+        {{- if eq $name "frontend" }}
+        - name: nginx-conf
+          emptyDir: {}
+        {{- end }}
+{{- end }}

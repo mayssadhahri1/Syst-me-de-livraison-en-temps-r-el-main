@@ -1,0 +1,25 @@
+:root { --fond:#f3f5f2; --carte:#fff; --texte:#18261f; --doux:#5a6a61; --trait:#d3dbd5; --vert:#0f6b46; --orange:#c2500a; }
+* { box-sizing:border-box; }
+body { margin:0; font:16px/1.5 system-ui,sans-serif; background:var(--fond); color:var(--texte); }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 24px; padding:20px 24px; background:var(--vert); color:#fff; }
+h1 { margin:0; font-size:1.5rem; } header p { margin:0; font-size:.9rem; }
+h2 { font-size:1.05rem; margin:0 0 12px; } * + h2 { margin-top:28px; }
+main { display:grid; grid-template-columns:300px minmax(0,1fr); gap:24px; max-width:1100px; margin:24px auto; padding:0 24px; align-items:start; }
+section { background:var(--carte); border:1px solid var(--trait); border-radius:8px; padding:20px; }
+label { display:block; margin-bottom:12px; font-size:.9rem; color:var(--doux); }
+input { display:block; width:100%; margin-top:4px; padding:9px 10px; font:inherit; color:var(--texte); background:#fff; border:1px solid #94a39a; border-radius:6px; }
+button { width:100%; padding:10px; font:inherit; font-weight:600; color:#fff; background:var(--vert); border:0; border-radius:6px; cursor:pointer; }
+button:hover { background:#0b5236; } button:disabled { opacity:.6; }
+:focus-visible { outline:3px solid var(--orange); outline-offset:2px; }
+#erreur { margin:8px 0 0; color:#a51d1d; font-size:.9rem; }
+ul { list-style:none; margin:0; padding:0; } li { padding:8px 0; border-top:1px solid var(--trait); font-size:.9rem; }
+#carte { display:block; width:100%; max-height:400px; background:#e8eee9; border-radius:6px; }
+#carte text { font-size:12px; fill:var(--texte); }
+.depot { fill:var(--texte); } .trajet { stroke:#8fa196; stroke-width:2; stroke-dasharray:4 5; }
+.livreur { transition:transform 1.8s linear; } .livreur circle { fill:var(--orange); }
+.defile { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:.92rem; }
+th,td { text-align:left; padding:9px 8px; border-top:1px solid var(--trait); white-space:nowrap; } th { border:0; color:var(--doux); font-weight:500; }
+progress { width:110px; accent-color:var(--vert); vertical-align:middle; }
+#vide { color:var(--doux); }
+@media (max-width:800px) { main { grid-template-columns:minmax(0,1fr); padding:0 12px; } }
+@media (prefers-reduced-motion:reduce) { .livreur { transition:none; } }

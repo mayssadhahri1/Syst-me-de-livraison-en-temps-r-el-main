@@ -1,0 +1,6 @@
+# Image jetable pour les tests unitaires (contexte : services/)
+FROM node:24-alpine
+WORKDIR /app
+COPY . .
+RUN npm ci --no-audit --no-fund
+CMD ["npm", "test"]

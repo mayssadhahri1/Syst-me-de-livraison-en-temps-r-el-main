@@ -1,0 +1,10 @@
+# Kiali branché sur le Prometheus et le Grafana de kube-prometheus-stack
+auth: { strategy: anonymous }   # accès par port-forward uniquement
+deployment:
+  ingress: { enabled: false }
+  view_only_mode: true
+external_services:
+  prometheus:
+    url: http://monitoring-kube-prometheus-prometheus.monitoring:9090
+  grafana:
+    enabled: false

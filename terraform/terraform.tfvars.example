@@ -1,0 +1,4 @@
+# Copier en terraform.tfvars
+budget_email = "votre.adresse@exemple.com"
+# enable_rds        = true
+# enable_cloudwatch = true

@@ -1,0 +1,14 @@
+{
+  "name": "@livraison/common",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.3",
+    "@grpc/proto-loader": "^0.8.1",
+    "express": "^5.2.1",
+    "kafkajs": "^2.2.4",
+    "pg": "^8.16.0",
+    "prom-client": "^15.1.3"
+  }
+}

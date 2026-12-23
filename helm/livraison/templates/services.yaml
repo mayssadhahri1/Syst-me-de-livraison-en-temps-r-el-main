@@ -1,0 +1,20 @@
+{{- range $name, $svc := .Values.services }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels: {{- include "livraison.labels" (dict "name" $name "root" $) | nindent 4 }}
+spec:
+  {{- if $svc.grpcPort }}
+  # Headless : le client gRPC voit tous les pods et répartit les appels (round_robin).
+  # Avec un ClusterIP, HTTP/2 garderait une seule connexion, donc un seul pod.
+  clusterIP: None
+  {{- end }}
+  selector: { app.kubernetes.io/name: {{ $name }} }
+  ports:
+    - { name: http, port: {{ $svc.port }}, targetPort: http }
+    {{- if $svc.grpcPort }}
+    - { name: grpc, port: {{ $svc.grpcPort }}, targetPort: grpc, appProtocol: grpc }
+    {{- end }}
+{{- end }}

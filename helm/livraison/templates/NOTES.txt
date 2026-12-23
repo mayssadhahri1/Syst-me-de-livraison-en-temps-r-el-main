@@ -1,0 +1,7 @@
+Application déployée dans le namespace {{ .Release.Namespace }}.
+{{- if .Values.ingress.enabled }}
+Adresse publique (2 à 3 minutes après la création) :
+  kubectl -n {{ .Release.Namespace }} get ingress livraison
+{{- else }}
+  kubectl -n {{ .Release.Namespace }} port-forward svc/frontend 8080:8080   ->  http://localhost:8080
+{{- end }}

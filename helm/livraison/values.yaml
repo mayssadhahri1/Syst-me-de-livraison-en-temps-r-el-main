@@ -1,0 +1,97 @@
+# Valeurs par défaut. Les valeurs propres à AWS sont dans values-aws.yaml.
+image:
+  registry: livraison   # image finale : <registry>/<service>:<tag>
+  tag: dev
+  pullPolicy: IfNotPresent
+
+# Un Deployment + Service (+ HPA, PDB, ServiceMonitor) est généré par entrée.
+services:
+  api-gateway:
+    port: 3000
+    metrics: true
+    replicas: 2
+    autoscaling: { min: 2, max: 5 }
+    kafka: true
+    env:
+      PORT: "3000"
+      ORDER_SERVICE_ADDR: order-service:50051
+      DELIVERY_SERVICE_ADDR: delivery-service:50051
+      NOTIFICATION_SERVICE_ADDR: notification-service:50051
+  order-service:
+    port: 8080
+    grpcPort: 50051
+    metrics: true
+    replicas: 1
+    autoscaling: { min: 1, max: 4 }
+    kafka: true
+    database: true
+  delivery-service:
+    port: 8080
+    grpcPort: 50051
+    metrics: true
+    replicas: 1
+    autoscaling: { min: 1, max: 4 }
+    kafka: true
+    database: true
+    env:
+      SIM_TICK_MS: "2000"   # une position GPS simulée toutes les 2 s
+      SIM_STEP: "10"
+  notification-service:
+    port: 8080
+    grpcPort: 50051
+    metrics: true
+    replicas: 1
+    autoscaling: { min: 1, max: 3 }
+    kafka: true
+    database: true
+  frontend:
+    port: 8080
+    replicas: 1
+    autoscaling: { min: 1, max: 3 }
+    runAsUser: 101
+    readyPath: /health/live
+    env:
+      GATEWAY_ADDR: api-gateway:3000
+
+resources:
+  requests: { cpu: 50m, memory: 96Mi }
+  limits: { memory: 256Mi }
+
+autoscaling:
+  enabled: false
+  targetCPU: 70
+
+database:
+  host: postgres        # endpoint RDS si postgresql.enabled = false
+  port: "5432"
+  name: livraison
+  ssl: disable          # "require" avec Amazon RDS
+  secretName: livraison-db   # clés : username, password
+
+# Le secret livraison-db est créé soit à la main (kubectl), soit par
+# External Secrets Operator depuis AWS Secrets Manager.
+externalSecret:
+  enabled: false
+  region: eu-west-1
+  key: livraison/app
+
+postgresql:
+  enabled: true
+  image: postgres:17-alpine
+  storage: 5Gi
+
+kafka:
+  enabled: true
+  image: apache/kafka:3.9.1
+  brokers: kafka:9092   # brokers MSK si kafka.enabled = false
+  ssl: "false"          # "true" avec MSK
+  replication: "1"      # 2 ou 3 avec MSK
+  storage: 5Gi
+
+storageClass: ""        # "" = classe par défaut du cluster
+
+ingress:
+  enabled: false
+
+monitoring:
+  enabled: false        # nécessite kube-prometheus-stack
