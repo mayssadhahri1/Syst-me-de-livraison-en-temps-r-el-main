@@ -1,0 +1,74 @@
+Scan Trivy 0.77.0 lancé sur le poste de développement le 23/12/2026 (gravité CRITICAL)
+
+### 1. Premier scan des 5 images
+api-gateway : OK
+order-service : OK
+delivery-service : OK
+notification-service : OK
+frontend : ECHEC
+
+### 2. Détail du frontend (image nginx-unprivileged:stable-alpine)
+=== frontend
+2026-12-23T10:17:58Z    INFO    [vuln] Vulnerability scanning is enabled
+2026-12-23T10:18:00Z    INFO    Detected OS     family="alpine" version="3.24.2"
+2026-12-23T10:18:00Z    INFO    [alpine] Detecting vulnerabilities...   os_version="3.24" repository="3.24" pkg_num=70
+2026-12-23T10:18:00Z    INFO    Number of language-specific files       num=0
+2026-12-23T10:18:00Z    WARN    Using severities from other vendors for some vulnerabilities. Read https://trivy.dev/docs/v0.77/guide/scanner/vulnerability#severity-selection for details.
+
+Report Summary
+
+┌───────────────────────────────────────────┬────────┬─────────────────┐
+│                  Target                   │  Type  │ Vulnerabilities │
+├───────────────────────────────────────────┼────────┼─────────────────┤
+│ livraison-frontend:latest (alpine 3.24.2) │ alpine │        5        │
+└───────────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+livraison-frontend:latest (alpine 3.24.2)
+=========================================
+Total: 5 (CRITICAL: 5)
+
+┌─────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬───────────────────────────────────────────────────────────┐
+│   Library   │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                           Title                           │
+├─────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼───────────────────────────────────────────────────────────┤
+│ brotli-libs │ CVE-2026-111497 │ CRITICAL │ fixed  │ 1.2.0-r1          │ 1.2.1-r0      │ brotli: Out-of-Bounds Write in Google Brotli Decoder      │
+│             │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-111497               │
+├─────────────┼─────────────────┤          │        ├───────────────────┼───────────────┼───────────────────────────────────────────────────────────┤
+│ nginx       │ CVE-2026-113425 │          │        │ 1.30.6-r1         │ 1.30.7-r0     │ nginx: NGINX use-after-free in worker process in the mail │
+│             │                 │          │        │                   │               │ proxy server                                              │
+│             │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-113425               │
+│             ├─────────────────┤          │        │                   │               ├───────────────────────────────────────────────────────────┤
+│             │ CVE-2026-121810 │          │        │                   │               │ nginx: NGINX use-after-free in worker process when using  │
+│             │                 │          │        │                   │               │ HTTP/3                                                    │
+│             │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-121810               │
+│             ├─────────────────┤          │        │                   │               ├───────────────────────────────────────────────────────────┤
+│             │ CVE-2026-123007 │          │        │                   │               │ nginx: NGINX flow control window overflow in HTTP/2       │
+│             │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-123007               │
+│             ├─────────────────┤          │        │                   │               ├───────────────────────────────────────────────────────────┤
+│             │ CVE-2026-123633 │          │        │                   │               │ nginx: NGINX use-after-free in worker process when using  │
+│             │                 │          │        │                   │               │ HTTP/2                                                    │
+│             │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-123633               │
+└─────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴───────────────────────────────────────────────────────────┘
+
+frontend : ECHEC
+
+### 3. Après correction (Alpine + paquet nginx à jour)
+2026-12-23T10:25:16Z    INFO    Detected OS     family="alpine" version="3.24.4"
+2026-12-23T10:25:16Z    INFO    [alpine] Detecting vulnerabilities...   os_version="3.24" repository="3.24" pkg_num=18
+2026-12-23T10:25:16Z    INFO    Number of language-specific files       num=0
+
+Report Summary
+
+┌───────────────────────────────────────────┬────────┬─────────────────┐
+│                  Target                   │  Type  │ Vulnerabilities │
+├───────────────────────────────────────────┼────────┼─────────────────┤
+│ livraison-frontend:latest (alpine 3.24.4) │ alpine │        0        │
+└───────────────────────────────────────────┴────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+frontend : OK

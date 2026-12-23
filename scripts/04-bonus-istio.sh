@@ -3,7 +3,7 @@
 source "$(dirname "$0")/common.sh"
 need aws terraform kubectl helm
 use_cluster
-v=1.32.2; repo=https://istio-release.storage.googleapis.com/charts
+v=1.32.2; repo=https://blob.istio.io/istio-release/charts
 
 say "Istio $v"
 helm upgrade --install istio-base base --repo $repo --version $v -n istio-system --create-namespace --wait

@@ -7,3 +7,5 @@ node_modules/
 *.tfstate*
 *.tfplan
 terraform.tfvars
+demo.log
+LANCER.cmd

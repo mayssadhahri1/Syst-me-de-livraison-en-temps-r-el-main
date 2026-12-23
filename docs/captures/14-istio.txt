@@ -1,0 +1,36 @@
+$ kubectl -n istio-system get pods
+NAME                      READY   STATUS    RESTARTS   AGE
+istiod-577c66f849-q52lx   1/1     Running   0          78s
+kiali-777f7d9689-9gp6s    1/1     Running   0          42s
+
+$ kubectl -n livraison get pods
+NAME                                    READY   STATUS        RESTARTS   AGE
+api-gateway-6548bc995b-rh4hq            0/2     Completed     0          56s
+api-gateway-6548bc995b-wcxlc            2/2     Running       0          66s
+api-gateway-69cf549fc6-9s5w2            2/2     Running       0          13s
+api-gateway-69cf549fc6-chdtq            1/2     Running       0          6s
+delivery-service-b989d9ccf-64jqd        2/2     Running       0          13s
+frontend-647fbdc6bf-9vgzp               0/2     Completed     0          66s
+frontend-6b75bf85cc-5w8v8               2/2     Running       0          13s
+kafka-0                                 1/1     Running       0          64m
+notification-service-58b49d44c4-dqmg4   2/2     Running       0          13s
+order-service-6486f595cd-6jb84          2/2     Running       0          13s
+order-service-8646cb4dcd-vw77l          2/2     Terminating   0          66s
+postgres-0                              1/1     Running       0          64m
+
+$ kubectl -n istio-system get pods
+NAME                      READY   STATUS    RESTARTS   AGE
+istiod-577c66f849-q52lx   1/1     Running   0          2m10s
+kiali-85bf574fd9-wdhvx    1/1     Running   0          43s
+
+$ kubectl -n livraison get pods
+NAME                                    READY   STATUS    RESTARTS   AGE
+api-gateway-69cf549fc6-9s5w2            2/2     Running   0          64s
+api-gateway-69cf549fc6-chdtq            2/2     Running   0          57s
+delivery-service-b989d9ccf-64jqd        2/2     Running   0          64s
+frontend-6b75bf85cc-5w8v8               2/2     Running   0          64s
+kafka-0                                 1/1     Running   0          65m
+notification-service-58b49d44c4-dqmg4   2/2     Running   0          64s
+order-service-6486f595cd-6jb84          2/2     Running   0          64s
+postgres-0                              1/1     Running   0          65m
+

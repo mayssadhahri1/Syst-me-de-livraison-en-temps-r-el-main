@@ -1,0 +1,188 @@
+--- 13:55:03
+NAME                   REFERENCE                         TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 33%/70%   2         5         2          46m
+delivery-service       Deployment/delivery-service       cpu: 32%/70%   1         4         1          46m
+frontend               Deployment/frontend               cpu: 2%/70%    1         3         1          46m
+notification-service   Deployment/notification-service   cpu: 34%/70%   1         3         1          46m
+order-service          Deployment/order-service          cpu: 32%/70%   1         4         1          46m
+--- 13:55:19
+NAME                   REFERENCE                         TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 32%/70%   2         5         2          46m
+delivery-service       Deployment/delivery-service       cpu: 32%/70%   1         4         1          46m
+frontend               Deployment/frontend               cpu: 2%/70%    1         3         1          46m
+notification-service   Deployment/notification-service   cpu: 32%/70%   1         3         1          46m
+order-service          Deployment/order-service          cpu: 34%/70%   1         4         1          46m
+--- 13:55:35
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 116%/70%   2         5         2          46m
+delivery-service       Deployment/delivery-service       cpu: 68%/70%    1         4         1          46m
+frontend               Deployment/frontend               cpu: 12%/70%    1         3         1          46m
+notification-service   Deployment/notification-service   cpu: 56%/70%    1         3         1          46m
+order-service          Deployment/order-service          cpu: 198%/70%   1         4         1          46m
+--- 13:55:51
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 393%/70%   2         5         4          46m
+delivery-service       Deployment/delivery-service       cpu: 68%/70%    1         4         1          46m
+frontend               Deployment/frontend               cpu: 94%/70%    1         3         1          46m
+notification-service   Deployment/notification-service   cpu: 104%/70%   1         3         1          46m
+order-service          Deployment/order-service          cpu: 510%/70%   1         4         3          46m
+--- 13:56:08
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 481%/70%   2         5         5          47m
+delivery-service       Deployment/delivery-service       cpu: 140%/70%   1         4         1          47m
+frontend               Deployment/frontend               cpu: 158%/70%   1         3         2          47m
+notification-service   Deployment/notification-service   cpu: 150%/70%   1         3         2          47m
+order-service          Deployment/order-service          cpu: 348%/70%   1         4         4          47m
+--- 13:56:24
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 378%/70%   2         5         5          47m
+delivery-service       Deployment/delivery-service       cpu: 158%/70%   1         4         2          47m
+frontend               Deployment/frontend               cpu: 313%/70%   1         3         3          47m
+notification-service   Deployment/notification-service   cpu: 136%/70%   1         3         2          47m
+order-service          Deployment/order-service          cpu: 321%/70%   1         4         4          47m
+--- 13:56:40
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 408%/70%   2         5         5          47m
+delivery-service       Deployment/delivery-service       cpu: 164%/70%   1         4         3          47m
+frontend               Deployment/frontend               cpu: 564%/70%   1         3         3          47m
+notification-service   Deployment/notification-service   cpu: 129%/70%   1         3         2          47m
+order-service          Deployment/order-service          cpu: 297%/70%   1         4         4          47m
+--- 13:56:57
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 416%/70%   2         5         5          47m
+delivery-service       Deployment/delivery-service       cpu: 152%/70%   1         4         4          47m
+frontend               Deployment/frontend               cpu: 259%/70%   1         3         3          47m
+notification-service   Deployment/notification-service   cpu: 129%/70%   1         3         3          47m
+order-service          Deployment/order-service          cpu: 326%/70%   1         4         4          47m
+--- 13:57:13
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 485%/70%   2         5         5          48m
+delivery-service       Deployment/delivery-service       cpu: 92%/70%    1         4         4          48m
+frontend               Deployment/frontend               cpu: 110%/70%   1         3         3          48m
+notification-service   Deployment/notification-service   cpu: 137%/70%   1         3         3          48m
+order-service          Deployment/order-service          cpu: 356%/70%   1         4         4          48m
+--- 13:57:29
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 442%/70%   2         5         5          48m
+delivery-service       Deployment/delivery-service       cpu: 103%/70%   1         4         4          48m
+frontend               Deployment/frontend               cpu: 114%/70%   1         3         3          48m
+notification-service   Deployment/notification-service   cpu: 110%/70%   1         3         3          48m
+order-service          Deployment/order-service          cpu: 354%/70%   1         4         4          48m
+--- 13:57:45
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 416%/70%   2         5         5          48m
+delivery-service       Deployment/delivery-service       cpu: 90%/70%    1         4         4          48m
+frontend               Deployment/frontend               cpu: 333%/70%   1         3         3          48m
+notification-service   Deployment/notification-service   cpu: 105%/70%   1         3         3          48m
+order-service          Deployment/order-service          cpu: 315%/70%   1         4         4          48m
+--- 13:58:01
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 478%/70%   2         5         5          49m
+delivery-service       Deployment/delivery-service       cpu: 93%/70%    1         4         4          49m
+frontend               Deployment/frontend               cpu: 336%/70%   1         3         3          49m
+notification-service   Deployment/notification-service   cpu: 107%/70%   1         3         3          49m
+order-service          Deployment/order-service          cpu: 337%/70%   1         4         4          49m
+--- 13:58:18
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 480%/70%   2         5         5          49m
+delivery-service       Deployment/delivery-service       cpu: 92%/70%    1         4         4          49m
+frontend               Deployment/frontend               cpu: 223%/70%   1         3         3          49m
+notification-service   Deployment/notification-service   cpu: 114%/70%   1         3         3          49m
+order-service          Deployment/order-service          cpu: 343%/70%   1         4         4          49m
+--- 13:58:34
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 478%/70%   2         5         5          49m
+delivery-service       Deployment/delivery-service       cpu: 101%/70%   1         4         4          49m
+frontend               Deployment/frontend               cpu: 127%/70%   1         3         3          49m
+notification-service   Deployment/notification-service   cpu: 120%/70%   1         3         3          49m
+order-service          Deployment/order-service          cpu: 374%/70%   1         4         4          49m
+--- 13:58:50
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 435%/70%   2         5         5          49m
+delivery-service       Deployment/delivery-service       cpu: 93%/70%    1         4         4          49m
+frontend               Deployment/frontend               cpu: 324%/70%   1         3         3          49m
+notification-service   Deployment/notification-service   cpu: 111%/70%   1         3         3          49m
+order-service          Deployment/order-service          cpu: 337%/70%   1         4         4          49m
+--- 13:59:06
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 471%/70%   2         5         5          50m
+delivery-service       Deployment/delivery-service       cpu: 93%/70%    1         4         4          50m
+frontend               Deployment/frontend               cpu: 236%/70%   1         3         3          50m
+notification-service   Deployment/notification-service   cpu: 106%/70%   1         3         3          50m
+order-service          Deployment/order-service          cpu: 380%/70%   1         4         4          50m
+--- 13:59:22
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 476%/70%   2         5         5          50m
+delivery-service       Deployment/delivery-service       cpu: 92%/70%    1         4         4          50m
+frontend               Deployment/frontend               cpu: 140%/70%   1         3         3          50m
+notification-service   Deployment/notification-service   cpu: 121%/70%   1         3         3          50m
+order-service          Deployment/order-service          cpu: 380%/70%   1         4         4          50m
+--- 13:59:39
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 467%/70%   2         5         5          50m
+delivery-service       Deployment/delivery-service       cpu: 90%/70%    1         4         4          50m
+frontend               Deployment/frontend               cpu: 220%/70%   1         3         3          50m
+notification-service   Deployment/notification-service   cpu: 116%/70%   1         3         3          50m
+order-service          Deployment/order-service          cpu: 357%/70%   1         4         4          50m
+--- 13:59:55
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 371%/70%   2         5         5          50m
+delivery-service       Deployment/delivery-service       cpu: 82%/70%    1         4         4          50m
+frontend               Deployment/frontend               cpu: 202%/70%   1         3         3          50m
+notification-service   Deployment/notification-service   cpu: 100%/70%   1         3         3          50m
+order-service          Deployment/order-service          cpu: 272%/70%   1         4         4          50m
+--- 14:00:11
+NAME                   REFERENCE                         TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 127%/70%   2         5         5          51m
+delivery-service       Deployment/delivery-service       cpu: 54%/70%    1         4         4          51m
+frontend               Deployment/frontend               cpu: 46%/70%    1         3         3          51m
+notification-service   Deployment/notification-service   cpu: 57%/70%    1         3         3          51m
+order-service          Deployment/order-service          cpu: 75%/70%    1         4         4          51m
+--- 14:00:28
+NAME                   REFERENCE                         TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 54%/70%   2         5         5          51m
+delivery-service       Deployment/delivery-service       cpu: 39%/70%   1         4         4          51m
+frontend               Deployment/frontend               cpu: 2%/70%    1         3         3          51m
+notification-service   Deployment/notification-service   cpu: 37%/70%   1         3         3          51m
+order-service          Deployment/order-service          cpu: 37%/70%   1         4         4          51m
+--- 14:00:44
+NAME                   REFERENCE                         TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 35%/70%   2         5         5          51m
+delivery-service       Deployment/delivery-service       cpu: 37%/70%   1         4         4          51m
+frontend               Deployment/frontend               cpu: 2%/70%    1         3         3          51m
+notification-service   Deployment/notification-service   cpu: 35%/70%   1         3         3          51m
+order-service          Deployment/order-service          cpu: 35%/70%   1         4         4          51m
+--- 14:01:00
+NAME                   REFERENCE                         TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 34%/70%   2         5         5          52m
+delivery-service       Deployment/delivery-service       cpu: 36%/70%   1         4         4          52m
+frontend               Deployment/frontend               cpu: 2%/70%    1         3         3          52m
+notification-service   Deployment/notification-service   cpu: 34%/70%   1         3         3          52m
+order-service          Deployment/order-service          cpu: 35%/70%   1         4         4          52m
+--- 14:01:16
+NAME                   REFERENCE                         TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+api-gateway            Deployment/api-gateway            cpu: 34%/70%   2         5         5          52m
+delivery-service       Deployment/delivery-service       cpu: 36%/70%   1         4         4          52m
+frontend               Deployment/frontend               cpu: 2%/70%    1         3         3          52m
+notification-service   Deployment/notification-service   cpu: 34%/70%   1         3         3          52m
+order-service          Deployment/order-service          cpu: 36%/70%   1         4         4          52m
+$ kubectl -n livraison get events --field-selector reason=SuccessfulRescale
+LAST SEEN   TYPE     REASON              OBJECT                                         MESSAGE
+52m         Normal   SuccessfulRescale   horizontalpodautoscaler/api-gateway            New size: 2; reason: Current number of replicas below Spec.MinReplicas
+5m58s       Normal   SuccessfulRescale   horizontalpodautoscaler/api-gateway            New size: 4; reason: cpu resource utilization (percentage of request) above target
+5m43s       Normal   SuccessfulRescale   horizontalpodautoscaler/api-gateway            New size: 5; reason: cpu resource utilization (percentage of request) above target
+5m28s       Normal   SuccessfulRescale   horizontalpodautoscaler/delivery-service       New size: 2; reason: cpu resource utilization (percentage of request) above target
+5m13s       Normal   SuccessfulRescale   horizontalpodautoscaler/delivery-service       New size: 3; reason: cpu resource utilization (percentage of request) above target
+4m58s       Normal   SuccessfulRescale   horizontalpodautoscaler/delivery-service       New size: 4; reason: cpu resource utilization (percentage of request) above target
+5m43s       Normal   SuccessfulRescale   horizontalpodautoscaler/frontend               New size: 2; reason: cpu resource utilization (percentage of request) above target
+5m28s       Normal   SuccessfulRescale   horizontalpodautoscaler/frontend               New size: 3; reason: cpu resource utilization (percentage of request) above target
+5m43s       Normal   SuccessfulRescale   horizontalpodautoscaler/notification-service   New size: 2; reason: cpu resource utilization (percentage of request) above target
+4m58s       Normal   SuccessfulRescale   horizontalpodautoscaler/notification-service   New size: 3; reason: cpu resource utilization (percentage of request) above target
+5m58s       Normal   SuccessfulRescale   horizontalpodautoscaler/order-service          New size: 3; reason: cpu resource utilization (percentage of request) above target
+5m43s       Normal   SuccessfulRescale   horizontalpodautoscaler/order-service          New size: 4; reason: cpu resource utilization (percentage of request) above target
+
+$ kubectl get nodes
+NAME                                         STATUS   ROLES    AGE    VERSION
+ip-10-0-30-182.eu-north-1.compute.internal   Ready    <none>   108m   v1.36.8-eks-8332631
+ip-10-0-40-68.eu-north-1.compute.internal    Ready    <none>   108m   v1.36.8-eks-8332631
+

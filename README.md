@@ -151,7 +151,7 @@ Le script affiche l'adresse publique du Load Balancer. Test :
 
 - **Grafana**, http://localhost:3001 : dashboard « Livraison en temps réel », plus les dashboards du cluster fournis par kube-prometheus-stack.
 - **Prometheus**, http://localhost:9090 : Status > Targets et Alerts.
-- **ArgoCD**, https://localhost:8443.
+- **ArgoCD**, http://localhost:8088.
 
 Alertes définies : service indisponible, plus de 5 % d'erreurs 5xx, latence p95 supérieure à 1 s, échecs de traitement Kafka.
 
@@ -228,6 +228,69 @@ Pour redéployer : reprendre à l'étape 5.1. Les images ECR ayant été supprim
 | Pas d'adresse publique | `kubectl -n kube-system logs deploy/aws-load-balancer-controller` |
 | Commandes bloquées à `pending` | `kubectl -n livraison logs statefulset/kafka` |
 
-## 11. Captures
+## 11. Résultats et captures
 
-Voir [docs/captures](docs/captures/README.md).
+Déploiement réalisé le 23 décembre 2026 dans la région `eu-north-1`.
+
+### Application
+
+En local avec Docker Compose, puis sur Amazon EKS derrière le Load Balancer :
+
+![Application en local](docs/captures/01-local.png)
+![Application sur AWS](docs/captures/09-application.png)
+
+### Console AWS
+
+Cluster EKS 1.36 actif avec 2 noeuds, 5 dépôts ECR, alerte de budget :
+
+![Cluster EKS](docs/captures/03-eks.png)
+![Dépôts ECR](docs/captures/04-ecr.png)
+![Budget](docs/captures/05-budget.png)
+
+### Pipeline Jenkins
+
+Les builds 1 et 3 ont publié les images. Le build 3 a été déclenché par un simple `git push`. Les builds 2 et 4 correspondent aux commits de déploiement faits par Jenkins lui-même : il n'y a rien à construire. Le build 2 apparaît en rouge car le pipeline s'arrêtait alors par une erreur volontaire ; depuis le build 4, les étapes sont simplement ignorées.
+
+![Pipeline Jenkins](docs/captures/06-jenkins.png)
+
+### Scan Trivy
+
+Le premier scan a trouvé **5 vulnérabilités critiques** dans l'image Nginx officielle du frontend (brotli et nginx). L'image a été remplacée par Alpine avec le paquet nginx à jour : **0 vulnérabilité critique**. Détail avant et après : [07-trivy.txt](docs/captures/07-trivy.txt).
+
+### Déploiement GitOps
+
+ArgoCD, `Healthy` et `Synced`. État des ressources Kubernetes : [08-pods.txt](docs/captures/08-pods.txt).
+
+![ArgoCD](docs/captures/10-argocd.png)
+
+### Observabilité
+
+![Dashboard Grafana](docs/captures/11-grafana.png)
+![Cibles Prometheus](docs/captures/12-prometheus.png)
+
+### Bonus
+
+**Autoscaling.** Test k6 de 4 min 30 avec 200 utilisateurs simultanés au maximum :
+
+| Mesure | Résultat |
+|---|---|
+| Requêtes | 140 542 (520 par seconde) |
+| Erreurs | 0 |
+| Latence p95 | 358 ms |
+| `api-gateway` | 2 → 5 pods |
+| `order-service`, `delivery-service` | 1 → 4 pods |
+| `notification-service`, `frontend` | 1 → 3 pods |
+
+Les 2 noeuds ont suffi : le Cluster Autoscaler n'a pas eu besoin d'en ajouter. Relevés toutes les 15 secondes : [13-autoscaling.txt](docs/captures/13-autoscaling.txt).
+
+**Istio + Kiali.** Trafic entre les services, avec les sidecars ([pods 2/2](docs/captures/14-istio.txt)) :
+
+![Graphe Kiali](docs/captures/14-kiali.png)
+
+**Secrets Manager.** Secret synchronisé par External Secrets : [15-secrets.txt](docs/captures/15-secrets.txt).
+
+**Terraform.** 86 ressources créées par `01-infra.sh`, supprimées par `destroy.sh`.
+
+### Rejouer la démonstration
+
+`./scripts/demo.sh` ouvre les accès locaux, enregistre l'état du cluster, lance le test de charge et installe Istio + Kiali.

@@ -2,3 +2,7 @@
 dex: { enabled: false }
 notifications: { enabled: false }
 applicationSet: { replicas: 1 }
+# HTTP simple : l'interface n'est jamais exposée, on y accède par un tunnel kubectl (déjà chiffré)
+configs:
+  params:
+    server.insecure: true

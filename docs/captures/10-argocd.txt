@@ -1,0 +1,4 @@
+$ kubectl -n argocd get application livraison
+NAME        SYNC STATUS   HEALTH STATUS
+livraison   Synced        Healthy
+
