@@ -2,7 +2,7 @@
 # "registry" est rempli par scripts/01-infra.sh, "tag" par Jenkins à chaque build.
 image:
   registry: 410210732279.dkr.ecr.eu-north-1.amazonaws.com/livraison
-  tag: "initial"
+  tag: "1-d0c96175"
 
 autoscaling:
   enabled: true
