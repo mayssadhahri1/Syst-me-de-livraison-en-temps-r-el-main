@@ -14,6 +14,8 @@ pipeline {
     }
 
     environment {
+        // Explicite : au tout premier build, Jenkins n'exporte pas encore les paramètres vers le shell.
+        AWS_REGION  = "${params.AWS_REGION}"
         TRIVY_IMAGE = 'aquasec/trivy:0.77.0' // version figée, jamais "latest"
         VALUES_FILE = 'helm/livraison/values-aws.yaml'
     }
